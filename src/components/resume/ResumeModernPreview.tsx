@@ -300,11 +300,13 @@ export default function ResumeModernPreview({
                                           edu.endDate
                                       )
                                     : null,
-                                edu.gpa != null
-                                    ? `GPA ${edu.gpa.toFixed(2)} / ${(edu.gpaMax ?? 4.5).toFixed(2)}`
-                                    : edu.score
-                                      ? `GPA ${edu.score}`
-                                      : null,
+                                edu.hideGpa
+                                    ? null
+                                    : edu.gpa != null
+                                      ? `GPA ${edu.gpa.toFixed(2)} / ${(edu.gpaMax ?? 4.5).toFixed(2)}`
+                                      : edu.score
+                                        ? `GPA ${edu.score}`
+                                        : null,
                             ]}
                         />
                     </div>
