@@ -326,6 +326,8 @@ export async function handleGetSchema(): Promise<unknown> {
                     endDate: "YYYY-MM-DD",
                     gpa: "number",
                     gpaMax: "4 | 4.5",
+                    hideGpa:
+                        "boolean (true = keep GPA as data, hide on public resume)",
                 },
                 skills: {
                     name: "string",
