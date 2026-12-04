@@ -108,7 +108,8 @@ export default defineConfig({
     fullyParallel: true,
     forbidOnly: !!process.env.CI,
     retries: process.env.CI ? 2 : 0,
-    workers: process.env.CI ? 1 : undefined,
+    // production build gate(start)는 CI처럼 1 worker: 병렬 부하에서 hydration 전 조작으로 생기는 불안정 방지
+    workers: process.env.CI || e2eServerMode === "start" ? 1 : undefined,
     reporter: process.env.CI ? "github" : "html",
     use: {
         baseURL,
