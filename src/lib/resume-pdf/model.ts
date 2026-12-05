@@ -405,7 +405,10 @@ export const buildResumePdfModel = (
                       start: e.startDate!,
                       ...(e.endDate ? { end: e.endDate } : {}),
                       status: educationStatus(e.endDate, asOf),
-                      ...(d.educationGpa && e.gpa != null
+                      // 사이트에서 숨긴 GPA는 프리셋이 직접 켤 때만 표시
+                      ...(d.educationGpa &&
+                      (!e.hideGpa || eff.gpaForced) &&
+                      e.gpa != null
                           ? { gpa: `${e.gpa} / ${e.gpaMax ?? 4.5}` }
                           : {}),
                       courses: d.educationCourses ? (e.courses ?? []) : [],

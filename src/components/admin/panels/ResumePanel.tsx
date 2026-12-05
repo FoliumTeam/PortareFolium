@@ -4121,6 +4121,37 @@ export default function ResumePanel() {
                                                         className="w-28 rounded-lg border border-(--color-border) bg-transparent px-3 py-2 text-sm text-(--color-foreground) placeholder-(--color-muted) focus:border-(--color-accent) focus:outline-none"
                                                     />
                                                 </div>
+                                                <label className="flex cursor-pointer items-center gap-2 pb-2 text-sm text-(--color-muted)">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={
+                                                            ed.hideGpa || false
+                                                        }
+                                                        onChange={(ev) => {
+                                                            const e = [
+                                                                ...resumeData
+                                                                    .education!
+                                                                    .entries,
+                                                            ];
+                                                            e[idx] = {
+                                                                ...e[idx],
+                                                                hideGpa:
+                                                                    ev.target
+                                                                        .checked,
+                                                            };
+                                                            setResumeData({
+                                                                ...resumeData,
+                                                                education: {
+                                                                    ...resumeData.education!,
+                                                                    entries: e,
+                                                                },
+                                                            });
+                                                        }}
+                                                    />
+                                                    <LocalizedText
+                                                        text={"GPA 숨기기"}
+                                                    />
+                                                </label>
                                             </div>
                                             <div className="flex justify-end gap-2 pt-2">
                                                 <button

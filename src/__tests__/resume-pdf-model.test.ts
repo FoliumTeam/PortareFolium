@@ -174,6 +174,18 @@ describe("이력서 PDF 모델 — PDF 덮어쓰기", () => {
         expect(JSON.stringify(m)).not.toContain("3.9");
     });
 
+    it("사이트에서 숨긴 GPA는 기본 숨김, 프리셋이 직접 켜면 표시", () => {
+        const r = resumeRow();
+        r.education!.entries[0].hideGpa = true;
+        expect(
+            build({}, source({ resume: r })).education[0].gpa
+        ).toBeUndefined();
+        expect(
+            build({ details: { educationGpa: true } }, source({ resume: r }))
+                .education[0].gpa
+        ).toBe("3.9 / 4");
+    });
+
     it("섹션·인적사항 덮어쓰기는 이 PDF에만 적용", () => {
         const cfg = configRows();
         const before = JSON.stringify(cfg);

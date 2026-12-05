@@ -318,11 +318,13 @@ export default async function ResumeModern({
                                           education.endDate
                                       )
                                     : null,
-                                education.gpa != null
-                                    ? `GPA ${education.gpa.toFixed(2)} / ${(education.gpaMax ?? 4.5).toFixed(2)}`
-                                    : education.score
-                                      ? `GPA ${education.score}`
-                                      : null,
+                                education.hideGpa
+                                    ? null
+                                    : education.gpa != null
+                                      ? `GPA ${education.gpa.toFixed(2)} / ${(education.gpaMax ?? 4.5).toFixed(2)}`
+                                      : education.score
+                                        ? `GPA ${education.score}`
+                                        : null,
                             ]}
                         />
                         {education.courses && education.courses.length > 0 ? (

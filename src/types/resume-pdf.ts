@@ -75,6 +75,8 @@ export type PdfEffectiveOptions = {
     basics: Record<ResumeBasicsVisibilityKey, boolean>;
     details: Record<PdfDetailKey, boolean>;
     excludedCore: Set<string>;
+    // 프리셋이 GPA 표시를 직접 켰는지 (사이트 항목별 hideGpa보다 우선)
+    gpaForced: boolean;
     projects: ResumePdfOptions["projects"];
 };
 

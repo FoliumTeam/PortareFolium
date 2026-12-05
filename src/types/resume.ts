@@ -139,6 +139,8 @@ export interface ResumeEducation {
     score?: string;
     gpa?: number;
     gpaMax?: 4 | 4.5;
+    // GPA·score를 데이터로 보관하되 공개 이력서에서 숨김
+    hideGpa?: boolean;
     courses?: string[];
 }
 

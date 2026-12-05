@@ -115,6 +115,7 @@ export const resolveEffectiveOptions = (
         basics: { ...presentation.visibility, ...options.basics },
         details,
         excludedCore: new Set(options.details.excludedCore ?? []),
+        gpaForced: options.details.educationGpa === true,
         projects: options.projects,
     };
 };

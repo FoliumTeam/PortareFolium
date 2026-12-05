@@ -293,7 +293,7 @@ export default async function ResumeClassic({
                             )}
                         </div>
                     )}
-                    {education.gpa != null ? (
+                    {education.hideGpa ? null : education.gpa != null ? (
                         <div className="mt-1 text-sm text-(--color-muted)">
                             {serverT("GPA: ")}
                             {education.gpa.toFixed(2)} /{" "}
